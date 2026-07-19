@@ -1,0 +1,20 @@
+{
+  "name": "Klartext — Deutsch lernen",
+  "short_name": "Klartext",
+  "description": "German grammar lessons, click-based exercises, and tap-to-translate reading.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#faf9f7",
+  "theme_color": "#faf9f7",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

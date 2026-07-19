@@ -1,0 +1,579 @@
+/* Klartext — light, phone-first, high-legibility.
+   Deliberately warm and low-contrast-harsh: this app is used by someone who is
+   anxious about getting things wrong, so nothing here shouts. There is no red
+   in the palette at all — misses are amber, never alarming. */
+
+:root {
+  --bg: #faf9f7;
+  --surface: #ffffff;
+  --surface-sunk: #f2f0ec;
+  --ink: #24211d;
+  --ink-soft: #5d574e;
+  --ink-faint: #8d867b;
+  --line: #e3dfd8;
+
+  --accent: #2f5d62;          /* deep teal — links, active states */
+  --accent-soft: #e6eeee;
+  --good: #416b45;            /* calm green, never neon */
+  --good-soft: #e8f0e8;
+  --near: #8a6220;            /* amber for "nicht ganz" — never red */
+  --near-soft: #f7efe0;
+
+  --radius: 14px;
+  --tap: 46px;                /* minimum touch target */
+  --maxw: 44rem;
+
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-read: Charter, Georgia, "Iowan Old Style", serif;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- chrome ---------- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: max(10px, env(safe-area-inset-top)) 16px 10px;
+  background: rgba(250, 249, 247, 0.92);
+  backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.wordmark {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+}
+
+.level-chip {
+  min-height: 32px;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+main {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 18px 16px calc(84px + env(safe-area-inset-bottom));
+}
+
+.tabbar {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: rgba(250, 249, 247, 0.94);
+  backdrop-filter: saturate(180%) blur(12px);
+  border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.tabbar button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-height: 56px;
+  padding: 8px 4px;
+  border: 0;
+  background: none;
+  color: var(--ink-faint);
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tabbar button[aria-current="page"] { color: var(--accent); }
+.tab-ico { font-size: 1rem; line-height: 1; }
+
+/* ---------- generic blocks ---------- */
+
+h2 { font-size: 1.3rem; margin: 0 0 4px; letter-spacing: -0.01em; }
+h3 { font-size: 1.02rem; margin: 22px 0 6px; }
+p { margin: 0 0 12px; }
+
+.sub {
+  margin: 0 0 18px;
+  color: var(--ink-faint);
+  font-size: 0.88rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.card-tap {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.card-tap:active { background: var(--surface-sunk); }
+
+.row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.band {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap);
+  padding: 0 20px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.btn[disabled] { opacity: 0.4; cursor: default; }
+
+.btn-quiet {
+  background: var(--surface);
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+}
+
+.btn-wide { width: 100%; }
+
+.empty {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--ink-faint);
+}
+
+/* ---------- lesson prose ---------- */
+
+.lesson { font-size: 1.02rem; }
+.lesson p { margin: 0 0 14px; }
+.lesson ul { margin: 0 0 14px; padding-left: 20px; }
+.lesson li { margin-bottom: 6px; }
+
+/* Custom inline tags used throughout authored content — <de> marks German,
+   <gl> marks an English gloss. Global, not lesson-scoped: answer explanations
+   use them just as heavily as lessons do. */
+de {
+  font-weight: 600;
+  color: var(--accent);
+  font-style: normal;
+}
+
+gl {
+  color: var(--ink-faint);
+  font-style: italic;
+}
+
+.lesson table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 16px;
+  font-size: 0.92rem;
+}
+
+.lesson th, .lesson td {
+  border: 1px solid var(--line);
+  padding: 7px 9px;
+  text-align: left;
+}
+
+.lesson th { background: var(--surface-sunk); font-weight: 650; }
+
+.callout {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  background: var(--accent-soft);
+  font-size: 0.94rem;
+}
+
+/* ---------- exercises ---------- */
+
+.progress-dots {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 18px;
+}
+
+.progress-dots i {
+  flex: 1;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+.progress-dots i.done { background: var(--accent); }
+.progress-dots i.now { background: var(--ink-faint); }
+
+.prompt {
+  font-size: 1.12rem;
+  line-height: 1.5;
+  margin: 0 0 4px;
+}
+
+.prompt .blank {
+  display: inline-block;
+  min-width: 2.4em;
+  border-bottom: 2px solid var(--accent);
+  margin: 0 1px;
+}
+
+.prompt-gloss {
+  color: var(--ink-faint);
+  font-size: 0.9rem;
+  font-style: italic;
+  margin: 0 0 18px;
+}
+
+.options { display: grid; gap: 9px; margin-bottom: 16px; }
+
+.opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--tap);
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.02rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.opt:active { background: var(--surface-sunk); }
+.opt[disabled] { cursor: default; }
+
+.opt.is-correct {
+  border-color: var(--good);
+  background: var(--good-soft);
+}
+
+.opt.is-chosen-wrong {
+  border-color: var(--near);
+  background: var(--near-soft);
+}
+
+.opt.is-dimmed { opacity: 0.45; }
+
+.opt-mark {
+  flex: none;
+  width: 20px;
+  font-weight: 700;
+  color: var(--ink-faint);
+}
+
+.opt.is-correct .opt-mark { color: var(--good); }
+.opt.is-chosen-wrong .opt-mark { color: var(--near); }
+
+/* word-bank / build-a-sentence */
+
+.bank { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+
+.chip {
+  min-height: 40px;
+  padding: 8px 13px;
+  border: 1.5px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.chip:active { background: var(--surface-sunk); }
+.chip.used { opacity: 0.3; pointer-events: none; }
+
+.build-line {
+  min-height: 54px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  border: 1.5px dashed var(--line);
+  border-radius: 11px;
+  background: var(--surface);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+}
+
+.build-line:empty::before {
+  content: "Tippe die Wörter in der richtigen Reihenfolge an";
+  color: var(--ink-faint);
+  font-size: 0.88rem;
+}
+
+.build-line .chip { background: var(--accent-soft); border-color: transparent; }
+
+/* tap-the-error */
+
+.sentence-tap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  font-size: 1.1rem;
+  line-height: 1.9;
+  margin-bottom: 18px;
+}
+
+.sentence-tap button {
+  padding: 3px 5px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 5px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.sentence-tap button:active { background: var(--surface-sunk); }
+.sentence-tap button.is-correct { background: var(--good-soft); border-bottom-color: var(--good); }
+.sentence-tap button.is-chosen-wrong { background: var(--near-soft); border-bottom-color: var(--near); }
+
+/* feedback */
+
+.feedback {
+  padding: 14px;
+  border-radius: 11px;
+  margin-bottom: 16px;
+  font-size: 0.96rem;
+}
+
+.feedback.good { background: var(--good-soft); }
+.feedback.near { background: var(--near-soft); }
+
+.feedback b { display: block; margin-bottom: 4px; }
+
+/* The running level readout is one line, so its <b> must stay inline. */
+.feedback .trend { font-size: 0.85rem; color: var(--ink-soft); }
+.feedback .trend b { display: inline; margin: 0; }
+.feedback .also { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(0,0,0,0.07); }
+
+/* ---------- reading ---------- */
+
+.reader {
+  font-family: var(--font-read);
+  font-size: 1.16rem;
+  line-height: 1.95;
+}
+
+.reader p { margin: 0 0 18px; }
+
+.reader w {
+  padding: 1px 1px;
+  border-radius: 4px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+
+.reader w:active { background: var(--surface-sunk); }
+.reader w.marked { background: #fdf3d8; border-bottom-color: #d9b558; }
+.reader w.seen { border-bottom-color: var(--line); }
+.reader w.active { background: var(--accent-soft); }
+
+.reader-note {
+  font-family: var(--font);
+  font-size: 0.84rem;
+  color: var(--ink-faint);
+  padding: 10px 12px;
+  background: var(--surface-sunk);
+  border-radius: 9px;
+  margin-bottom: 20px;
+}
+
+/* gloss sheet */
+
+/* Sits above the tab bar (z 10) and below the sheet, so the sheet never
+   collides with the tab labels and the page recedes while a word is open. */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 19;
+  background: rgba(36, 33, 29, 0.25);
+  animation: fade 0.16s ease-out;
+}
+
+@keyframes fade { from { opacity: 0; } }
+
+.sheet {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 20;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 18px 18px calc(18px + env(safe-area-inset-bottom));
+  background: var(--surface);
+  border-radius: 18px 18px 0 0;
+  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.13);
+  animation: rise 0.16s ease-out;
+}
+
+@keyframes rise { from { transform: translateY(100%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet, .sheet-backdrop { animation: none; }
+}
+
+.sheet-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 2px;
+}
+
+.sheet-word {
+  font-family: var(--font-read);
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.sheet-close {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-sunk);
+  color: var(--ink-soft);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.sheet-en { font-size: 1.05rem; margin-bottom: 10px; }
+
+.sheet-meta {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  margin-bottom: 14px;
+}
+
+.sheet-meta div { margin-bottom: 4px; }
+.sheet-meta k { color: var(--ink-faint); }
+
+.parts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; }
+
+.parts span {
+  padding: 3px 9px;
+  border-radius: 7px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.parts em { color: var(--ink-faint); font-style: normal; }
+
+/* ---------- word list ---------- */
+
+.word-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.word-row:last-child { border-bottom: 0; }
+.word-row .de { font-weight: 600; }
+.word-row .en { color: var(--ink-faint); font-size: 0.9rem; }
+
+.status {
+  flex: none;
+  margin-left: auto;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--surface-sunk);
+  color: var(--ink-faint);
+}
+
+.status.im-blick { background: var(--near-soft); color: var(--near); }
+.status.sicher { background: var(--good-soft); color: var(--good); }
+
+/* ---------- level ---------- */
+
+.level-row { margin-bottom: 16px; }
+
+.level-row .row { margin-bottom: 5px; font-size: 0.94rem; }
+.level-row .row b { font-weight: 650; }
+.level-row .row span { color: var(--ink-faint); font-size: 0.85rem; }
+
+.meter {
+  height: 7px;
+  border-radius: 4px;
+  background: var(--surface-sunk);
+  overflow: hidden;
+}
+
+.meter i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--accent);
+}
+
+.meter.thin i { background: var(--line); }
